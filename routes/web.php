@@ -8,6 +8,7 @@ use Filament\Facades\Filament;
 use Filament\Models\Contracts\FilamentUser;
 use App\Models\Ocorrencia;
 use App\Models\CodigoOcorrencia;
+use App\Http\Controllers\AutorizacaoEntradaController;
 use App\Http\Middleware\AuthenticateFilamentPanel;
 
 Route::get('/', function () {
@@ -96,3 +97,9 @@ Route::get('/ocorrencias/imprimir-lote', function (Request $request) {
 
     return view('ocorrencias.imprimir-lote', compact('ocorrencias'));
 })->middleware(AuthenticateFilamentPanel::class)->name('ocorrencias.imprimir-lote');
+
+Route::middleware(AuthenticateFilamentPanel::class)->prefix('autorizacoes-entrada')->name('autorizacoes-entrada.')->controller(AutorizacaoEntradaController::class)->group(function (): void {
+    Route::get('/selecionar-impressao', 'selecionarLote')->name('selecionar-lote');
+    Route::get('/imprimir-lote', 'imprimirLote')->name('imprimir-lote');
+    Route::get('/{autorizacaoEntrada}/imprimir', 'imprimir')->name('imprimir');
+});

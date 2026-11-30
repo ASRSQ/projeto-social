@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 
 class Aluno extends Model
@@ -125,5 +126,10 @@ class Aluno extends Model
     public function turma(): BelongsTo
     {
         return $this->belongsTo(Turma::class);
+    }
+
+    public function autorizacoesEntrada(): HasMany
+    {
+        return $this->hasMany(AutorizacaoEntrada::class);
     }
 }

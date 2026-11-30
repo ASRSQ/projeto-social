@@ -1,7 +1,7 @@
 {{-- Caminho sugerido: resources/views/filament/pages/dashboard.blade.php --}}
 
 <x-filament-panels::page>
-    <div class="overflow-hidden rounded-xl ring-1 ring-gray-950/5 dark:ring-white/10">
+    <div class="overflow-hidden rounded-2xl ring-1 ring-gray-950/10 shadow-sm dark:ring-white/10">
         {{-- Faixa principal --}}
         <div class="relative overflow-hidden bg-gradient-to-br from-[#154D3F] to-[#0E362C] px-6 py-8 sm:px-10 sm:py-10">
             {{-- Textura decorativa --}}
@@ -28,8 +28,8 @@
                 </div>
 
                 <a
-                    href="#"
-                    class="inline-flex items-center justify-center gap-2 self-start rounded-lg border border-white/40 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10 sm:self-auto"
+                    href="{{ \App\Filament\Auth\Pages\AdminProfile::getUrl() }}"
+                    class="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-lg border border-white/50 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none sm:self-auto"
                 >
                     <x-heroicon-o-user-circle class="h-4 w-4" />
                     Meus Dados
@@ -46,24 +46,31 @@
     </div>
 
     {{-- Cartões de atalho --}}
-    <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <section aria-labelledby="atalhos-titulo" class="mt-8">
+        <div class="mb-4">
+            <h2 id="atalhos-titulo" class="text-lg font-semibold tracking-tight text-gray-950 dark:text-white">Acesse os recursos</h2>
+            <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">Atalhos para acompanhar sua participação no projeto.</p>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         @foreach ($this->getCards() as $card)
-            <a
-                href="{{ $card['url'] }}"
-                class="group flex flex-col items-center rounded-xl bg-white p-6 text-center shadow-sm ring-1 ring-gray-950/5 transition hover:-translate-y-0.5 hover:shadow-md dark:bg-gray-900 dark:ring-white/10"
+            <article
+                class="group flex min-h-56 flex-col items-center rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-gray-950/10 transition-shadow hover:shadow-md dark:bg-gray-900 dark:ring-white/10 motion-reduce:transition-none"
             >
-                <span class="flex h-16 w-16 items-center justify-center rounded-full bg-[#154D3F] transition group-hover:bg-[#0E362C]">
-                    <x-dynamic-component :component="$card['icon']" class="h-8 w-8 text-white" />
+                <span aria-hidden="true" class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#154D3F] ring-4 ring-[#154D3F]/10 dark:bg-emerald-800 dark:ring-emerald-400/10">
+                    <x-dynamic-component :component="$card['icon']" class="h-7 w-7 text-white" />
                 </span>
 
-                <h3 class="mt-4 text-base font-semibold text-[#154D3F] dark:text-emerald-400">
+                <h3 class="mt-4 text-base font-semibold text-gray-950 dark:text-white">
                     {{ $card['title'] }}
                 </h3>
 
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                <p class="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">
                     {{ $card['description'] }}
                 </p>
-            </a>
+
+                <span class="mt-auto pt-4 text-xs font-semibold text-gray-600 dark:text-gray-300">Disponível em breve</span>
+            </article>
         @endforeach
-    </div>
+        </div>
+    </section>
 </x-filament-panels::page>

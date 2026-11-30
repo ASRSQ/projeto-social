@@ -36,6 +36,7 @@ class UserResource extends Resource
                 'admin' => 'Administrador',
                 'professor' => 'Professor',
                 'professor_dt' => 'Professor (DT)',
+                'secretaria' => 'Coordenador(a) escolar',
                 'aluno' => 'Aluno',
             ])->live()->afterStateUpdated(function (Set $set, ?string $state): void {
                 if ($state === 'aluno') {
@@ -70,7 +71,7 @@ class UserResource extends Resource
             Tables\Columns\TextColumn::make('name')->label('Nome')->searchable()->sortable(),
             Tables\Columns\TextColumn::make('email')->label('E-mail')->searchable(),
             Tables\Columns\TextColumn::make('role')->label('Tipo de conta')->formatStateUsing(fn (string $state) => [
-                'admin' => 'Administrador', 'professor' => 'Professor', 'professor_dt' => 'Professor (DT)', 'aluno' => 'Aluno',
+                'admin' => 'Administrador', 'professor' => 'Professor', 'professor_dt' => 'Professor (DT)', 'secretaria' => 'Coordenador(a) escolar', 'aluno' => 'Aluno',
             ][$state] ?? $state),
             Tables\Columns\TextColumn::make('professor.nome')->label('Professor vinculado')->placeholder('—'),
             Tables\Columns\TextColumn::make('aluno.nome')->label('Aluno vinculado')->placeholder('—'),
