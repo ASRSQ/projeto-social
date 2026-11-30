@@ -18,7 +18,8 @@ class ListAutorizacoesEntrada extends ListRecords
             Action::make('imprimirMaisDeUma')
                 ->label('Imprimir até 4 por folha')
                 ->icon('heroicon-o-printer')
-                ->url(route('autorizacoes-entrada.selecionar-lote')),
+                ->url(route('autorizacoes-entrada.selecionar-lote'))
+                ->visible(fn (): bool => ! Auth::user()?->isAluno()),
             CreateAction::make()
                 ->label('Nova autorização')
                 ->visible(fn (): bool => Auth::user()?->isAdmin() || Auth::user()?->isSecretario()),

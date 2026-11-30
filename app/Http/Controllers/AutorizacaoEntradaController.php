@@ -11,7 +11,7 @@ class AutorizacaoEntradaController extends Controller
     public function selecionarLote(Request $request)
     {
         $user = $request->user();
-        abort_unless($user && ($user->isAdmin() || $user->isSecretario() || $user->isProfessorDt() || $user->isAluno()), 403);
+        abort_unless($user && ($user->isAdmin() || $user->isSecretario() || $user->isProfessorDt()), 403);
 
         $autorizacoes = AutorizacaoEntrada::query()
             ->visivelPara($user)
@@ -25,7 +25,9 @@ class AutorizacaoEntradaController extends Controller
 
     public function imprimir(Request $request, AutorizacaoEntrada $autorizacaoEntrada)
     {
-        abort_unless($request->user() && $autorizacaoEntrada->podeSerVistaPor($request->user()), 403);
+        $user = $request->user();
+        abort_unless($user && ($user->isAdmin() || $user->isSecretario() || $user->isProfessorDt()), 403);
+        abort_unless($autorizacaoEntrada->podeSerVistaPor($user), 403);
 
         $autorizacaoEntrada->load(['aluno.turma', 'criadoPor']);
 
@@ -37,7 +39,7 @@ class AutorizacaoEntradaController extends Controller
     public function imprimirLote(Request $request)
     {
         $user = $request->user();
-        abort_unless($user && ($user->isAdmin() || $user->isSecretario() || $user->isProfessorDt() || $user->isAluno()), 403);
+        abort_unless($user && ($user->isAdmin() || $user->isSecretario() || $user->isProfessorDt()), 403);
 
         $validated = Validator::make($request->query(), [
             'ids' => ['required', 'array', 'min:2', 'max:4'],

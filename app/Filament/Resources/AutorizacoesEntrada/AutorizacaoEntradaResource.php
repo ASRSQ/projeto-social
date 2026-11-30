@@ -119,7 +119,8 @@ class AutorizacaoEntradaResource extends Resource
                     ->label('Imprimir')
                     ->icon('heroicon-o-printer')
                     ->url(fn (AutorizacaoEntrada $record): string => route('autorizacoes-entrada.imprimir', $record))
-                    ->openUrlInNewTab(),
+                    ->openUrlInNewTab()
+                    ->visible(fn (): bool => ! Auth::user()?->isAluno()),
                 EditAction::make()
                     ->visible(fn (): bool => Auth::user()?->isSecretario() ?? false),
             ]);
