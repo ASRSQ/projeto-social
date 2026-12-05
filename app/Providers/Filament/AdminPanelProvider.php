@@ -15,6 +15,7 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\HtmlString;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -26,6 +27,10 @@ class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
+        $sidebarBrand = fn (string $icon): HtmlString => new HtmlString(
+            '<span class="prodoc-brand"><img class="prodoc-brand__icon" src="'.e(asset($icon)).'" alt=""><span class="prodoc-brand__text"><strong>Prodoc</strong><small>Gestão escolar</small></span></span>',
+        );
+
         return $panel
             ->default()
             ->id('admin')
@@ -38,7 +43,11 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => '#2563EB',
             ])
             ->viteTheme('resources/css/filament/admin/theme.css')
-            ->brandName('Web Advertências')
+            ->brandName('Prodoc')
+            ->brandLogo(fn () => $sidebarBrand('images/prodoc-icon.svg'))
+            ->darkModeBrandLogo(fn () => $sidebarBrand('images/prodoc-icon-dark.svg'))
+            ->brandLogoHeight('4rem')
+            ->favicon(asset('images/prodoc-logo.webp'))
             ->sidebarCollapsibleOnDesktop()
             ->navigationGroups(['Principal', 'Gestão escolar', 'Registros escolares', 'Administração'])
             ->darkMode()
