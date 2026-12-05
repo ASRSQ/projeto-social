@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\AutorizacoesEntrada\Pages;
 
 use App\Filament\Resources\AutorizacoesEntrada\AutorizacaoEntradaResource;
-use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
@@ -24,17 +23,10 @@ class CreateAutorizacaoEntrada extends CreateRecord
 
     protected function afterCreate(): void
     {
-        $aluno = $this->record->aluno()->with('turma')->first();
-        $diretorProfessorId = $aluno?->turma?->diretor_turma_id;
-
-        if (! $diretorProfessorId) {
-            return;
-        }
-
-        $diretor = User::query()
-            ->where('role', 'professor_dt')
-            ->where('professor_id', $diretorProfessorId)
-            ->first();
+        $this->record->loadMissing('aluno.turma');
+        $aluno = $this->record->aluno;
+        $turma = $aluno?->turma;
+        $diretor = $turma?->usuarioDiretorTurma;
 
         if (! $diretor) {
             return;
@@ -42,12 +34,12 @@ class CreateAutorizacaoEntrada extends CreateRecord
 
         Notification::make()
             ->title('Nova autorização de entrada')
-            ->body("{$aluno->nome} — {$aluno->turma->serie} - {$aluno->turma->curso}")
+            ->body("Autorização de entrada — Turma {$turma->serie} - {$turma->curso} — {$this->record->data_autorizacao?->format('d/m/Y')}.")
             ->actions([
-                Action::make('consultar')
-                    ->label('Consultar autorizações')
-                    ->url(AutorizacaoEntradaResource::getUrl('index')),
+                Action::make('visualizar')
+                    ->label('Visualizar autorização')
+                    ->url(route('autorizacoes-entrada.imprimir', $this->record)),
             ])
-            ->sendToDatabase($diretor);
+            ->sendToDatabase($diretor, isEventDispatched: true);
     }
 }
