@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Ocorrencias\Pages;
 
 use App\Filament\Resources\Ocorrencias\OcorrenciaResource;
-use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
@@ -20,11 +19,8 @@ class CreateOcorrencia extends CreateRecord
 
     protected function afterCreate(): void
     {
-        $diretorProfessorId = $this->record->turma->diretor_turma_id;
-        $diretor = User::query()
-            ->where('role', 'professor_dt')
-            ->where('professor_id', $diretorProfessorId)
-            ->first();
+        $this->record->loadMissing(['turma.diretorTurma', 'aluno']);
+        $diretor = $this->record->turma?->usuarioDiretorTurma;
 
         if (! $diretor) {
             return;
@@ -32,12 +28,11 @@ class CreateOcorrencia extends CreateRecord
 
         Notification::make()
             ->title('Nova ocorrência para analisar')
-            ->body("{$this->record->aluno->nome} — {$this->record->turma->serie} - {$this->record->turma->curso}")
+            ->body("Ocorrência — Turma {$this->record->turma->serie} - {$this->record->turma->curso} — {$this->record->data_ocorrido?->format('d/m/Y')}. Direcionamento do DT pendente.")
             ->actions([
-                Action::make('analisar')
-                    ->label('Analisar ocorrência')
-                    ->url(OcorrenciaResource::getUrl('edit', ['record' => $this->record])),
+                Action::make('visualizar')->label('Visualizar ocorrência')
+                    ->url(OcorrenciaResource::getUrl('view', ['record' => $this->record])),
             ])
-            ->sendToDatabase($diretor);
+            ->sendToDatabase($diretor, isEventDispatched: true);
     }
 }

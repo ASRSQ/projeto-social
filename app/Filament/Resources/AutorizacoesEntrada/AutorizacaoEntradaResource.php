@@ -24,6 +24,8 @@ use Illuminate\Support\Facades\Auth;
 
 class AutorizacaoEntradaResource extends Resource
 {
+    protected static string|\UnitEnum|null $navigationGroup = 'Registros escolares';
+
     protected static ?string $model = AutorizacaoEntrada::class;
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-arrow-right-start-on-rectangle';
@@ -85,6 +87,7 @@ class AutorizacaoEntradaResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->stackedOnMobile()
             ->columns([
                 Tables\Columns\TextColumn::make('aluno.nome')
                     ->label('Aluno(a)')

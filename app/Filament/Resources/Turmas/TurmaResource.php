@@ -16,9 +16,13 @@ use Illuminate\Support\Facades\Auth;
 
 class TurmaResource extends Resource
 {
+    protected static string|\UnitEnum|null $navigationGroup = 'Gestão escolar';
+
+    protected static ?int $navigationSort = 3;
+
     protected static ?string $model = Turma::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-academic-cap';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-group';
 
     protected static ?string $navigationLabel = 'Turmas';
 
@@ -65,6 +69,7 @@ class TurmaResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->stackedOnMobile()
             ->columns([
                 Tables\Columns\TextColumn::make('id')
                     ->label('ID')

@@ -29,7 +29,14 @@ class Ocorrencia extends Model
 
     public function classificada(): bool
     {
-        return filled($this->encaminhamento_diretor) && filled($this->gravidade);
+        return in_array($this->gravidade, ['leve', 'media', 'grave', 'gravissima'], true)
+            && is_string($this->encaminhamento_diretor)
+            && trim($this->encaminhamento_diretor) !== '';
+    }
+
+    public function situacaoDt(): string
+    {
+        return $this->classificada() ? 'Preenchida' : 'Pendente';
     }
 
     protected static function booted(): void

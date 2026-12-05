@@ -29,6 +29,8 @@ use Filament\Infolists\Components\TextEntry;
 
 class OcorrenciaResource extends Resource
 {
+    protected static string|\UnitEnum|null $navigationGroup = 'Registros escolares';
+
     protected static ?string $model = Ocorrencia::class;
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-clipboard-document-list';
     protected static ?string $navigationLabel = 'Ocorrências';
@@ -100,13 +102,23 @@ class OcorrenciaResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return $table->columns([
+        return $table->stackedOnMobile()->columns([
             Tables\Columns\TextColumn::make('data_ocorrido')->label('Data do ocorrido')->date('d/m/Y')->sortable(),
             Tables\Columns\TextColumn::make('aluno.nome')->label('Aluno(a)')->searchable()->sortable(),
             Tables\Columns\TextColumn::make('turma')->label('Turma')->state(fn (Ocorrencia $record) => "{$record->turma->serie} - {$record->turma->curso}")->searchable(),
+            Tables\Columns\TextColumn::make('situacao_dt')->label('Situação do DT')->state(fn (Ocorrencia $record) => $record->situacaoDt())->badge()->color(fn (string $state) => $state === 'Preenchida' ? 'success' : 'danger'),
             Tables\Columns\TextColumn::make('professor.nome')->label('Professor(a)')->searchable(),
             Tables\Columns\TextColumn::make('gravidade')->label('Classificação')->formatStateUsing(fn (?string $state) => ['leve' => 'Leve', 'media' => 'Média', 'grave' => 'Grave', 'gravissima' => 'Gravíssima'][$state] ?? 'Aguardando DT')->badge(),
             Tables\Columns\TextColumn::make('atitudes_tomadas')->label('Atitude(s)')->state(fn (Ocorrencia $record) => collect($record->atitudes_tomadas)->map(fn ($item) => $item === 'outro' ? ($record->outra_atitude ?: 'Outro') : ['ordem_saida' => 'Ordem de saída', 'advertencia' => 'Advertência'][$item] ?? $item)->join(', '))->wrap(),
+        ])->filters([
+            Tables\Filters\SelectFilter::make('situacao_dt')
+                ->label('Situação do DT')
+                ->options(['pendente' => 'Pendentes', 'preenchida' => 'Preenchidas'])
+                ->query(fn (Builder $query, array $data) => match ($data['value'] ?? null) {
+                    'pendente' => $query->where(fn (Builder $query) => $query->whereNull('encaminhamento_diretor')->orWhereRaw("TRIM(encaminhamento_diretor) = ''")->orWhereNull('gravidade')->orWhereNotIn('gravidade', ['leve', 'media', 'grave', 'gravissima'])),
+                    'preenchida' => $query->whereNotNull('encaminhamento_diretor')->whereRaw("TRIM(encaminhamento_diretor) <> ''")->whereIn('gravidade', ['leve', 'media', 'grave', 'gravissima']),
+                    default => $query,
+                }),
         ])->defaultSort('data_ocorrido', 'desc')
             ->recordUrl(fn (Ocorrencia $record) => static::getUrl('view', ['record' => $record]))
             ->recordActions([

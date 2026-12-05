@@ -15,6 +15,10 @@ use Illuminate\Support\Facades\Auth;
 
 class DisciplinaResource extends Resource
 {
+    protected static string|\UnitEnum|null $navigationGroup = 'Gestão escolar';
+
+    protected static ?int $navigationSort = 4;
+
     protected static ?string $model = Disciplina::class;
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-book-open';
@@ -39,6 +43,7 @@ class DisciplinaResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->stackedOnMobile()
             ->columns([
                 Tables\Columns\TextColumn::make('id')
                     ->label('ID')
