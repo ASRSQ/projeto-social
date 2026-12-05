@@ -69,6 +69,7 @@ class ProfessorResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->stackedOnMobile()
             ->columns([
                 Tables\Columns\TextColumn::make('id')
                     ->label('ID')

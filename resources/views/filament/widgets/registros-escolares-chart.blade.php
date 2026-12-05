@@ -47,19 +47,28 @@
 
         <div class="school-chart-body" wire:loading.class="school-chart-loading">
             <div wire:loading class="school-chart-status" role="status">Atualizando gráfico…</div>
-            <div class="school-chart-canvas"
-                x-load
-                x-load-src="{{ \Filament\Support\Facades\FilamentAsset::getAlpineComponentSrc('chart', 'filament/widgets') }}"
-                wire:ignore
-                x-data="chart({ cachedData: @js($this->getCachedData()), options: @js($this->getOptions()), type: 'bar' })"
+            <div @class(['school-chart-viewport', 'school-chart-viewport-month' => $this->periodo === 'mes'])
+                @if ($this->periodo === 'mes')
+                    tabindex="0" role="region" aria-label="Gráfico mensal de {{ $this->getHeading() }}"
+                @endif
             >
-                <canvas x-ref="canvas" role="img" aria-label="{{ $this->getHeading() }}"
-                    aria-describedby="{{ $id }}-intervalo" style="max-height: 100%"></canvas>
-                <span x-ref="backgroundColorElement" hidden></span>
-                <span x-ref="borderColorElement" hidden></span>
-                <span x-ref="gridColorElement" class="school-chart-grid-color" hidden></span>
-                <span x-ref="textColorElement" class="school-chart-text-color" hidden></span>
+                <div class="school-chart-canvas"
+                    x-load
+                    x-load-src="{{ \Filament\Support\Facades\FilamentAsset::getAlpineComponentSrc('chart', 'filament/widgets') }}"
+                    wire:ignore
+                    x-data="chart({ cachedData: @js($this->getCachedData()), options: @js($this->getOptions()), type: 'bar' })"
+                >
+                    <canvas x-ref="canvas" role="img" aria-label="{{ $this->getHeading() }}"
+                        aria-describedby="{{ $id }}-intervalo" style="max-height: 100%"></canvas>
+                    <span x-ref="backgroundColorElement" hidden></span>
+                    <span x-ref="borderColorElement" hidden></span>
+                    <span x-ref="gridColorElement" class="school-chart-grid-color" hidden></span>
+                    <span x-ref="textColorElement" class="school-chart-text-color" hidden></span>
+                </div>
             </div>
+            @if ($this->periodo === 'mes')
+                <p class="school-chart-swipe">Deslize o gráfico para consultar todos os dias.</p>
+            @endif
         </div>
 
         @if ($total === 0)

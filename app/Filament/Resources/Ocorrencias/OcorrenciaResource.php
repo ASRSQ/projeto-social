@@ -102,7 +102,7 @@ class OcorrenciaResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return $table->columns([
+        return $table->stackedOnMobile()->columns([
             Tables\Columns\TextColumn::make('data_ocorrido')->label('Data do ocorrido')->date('d/m/Y')->sortable(),
             Tables\Columns\TextColumn::make('aluno.nome')->label('Aluno(a)')->searchable()->sortable(),
             Tables\Columns\TextColumn::make('turma')->label('Turma')->state(fn (Ocorrencia $record) => "{$record->turma->serie} - {$record->turma->curso}")->searchable(),

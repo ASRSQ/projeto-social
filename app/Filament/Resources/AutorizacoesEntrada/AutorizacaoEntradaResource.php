@@ -87,6 +87,7 @@ class AutorizacaoEntradaResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->stackedOnMobile()
             ->columns([
                 Tables\Columns\TextColumn::make('aluno.nome')
                     ->label('Aluno(a)')

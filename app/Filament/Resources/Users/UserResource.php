@@ -74,7 +74,7 @@ class UserResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return $table->columns([
+        return $table->stackedOnMobile()->columns([
             Tables\Columns\TextColumn::make('name')->label('Nome')->searchable()->sortable(),
             Tables\Columns\TextColumn::make('email')->label('E-mail')->searchable(),
             Tables\Columns\TextColumn::make('role')->label('Tipo de conta')->formatStateUsing(fn (string $state) => [
