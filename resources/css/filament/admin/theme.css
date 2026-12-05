@@ -1,0 +1,346 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament';
+@source '../../../views/filament';
+
+.fi-body {
+    --school-navy: #102a43;
+    --school-blue: #2563eb;
+    --school-tint: #dbeafe;
+    --school-bg: #f1f5f9;
+    --school-surface: #fff;
+    --school-text: #102a43;
+    --school-muted: #52647a;
+    --school-border: #e2e8f0;
+    --school-teal: #0f766e;
+
+    background: var(--school-bg);
+    color: var(--school-text);
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.dark .fi-body {
+    --school-tint: #203c65;
+    --school-bg: #0c1727;
+    --school-surface: #142337;
+    --school-text: #eef4fb;
+    --school-muted: #bac9da;
+    --school-border: #304359;
+}
+
+.fi-body :where(a, button, select, summary, input, textarea):focus-visible {
+    outline: 2px solid var(--school-blue);
+    outline-offset: 2px;
+}
+
+.dark .fi-body :where(a, button, select, summary, input, textarea):focus-visible {
+    outline-color: #93c5fd;
+}
+
+.fi-body :is(.fi-sidebar, .fi-sidebar-header) {
+    background: var(--school-navy);
+    color: #f1f5f9;
+}
+
+.fi-sidebar .fi-logo {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 750;
+}
+
+.fi-sidebar .fi-sidebar-header {
+    box-shadow: inset 0 -1px #ffffff20;
+}
+
+.fi-sidebar .fi-sidebar-group-label {
+    color: #aec7e0;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.fi-sidebar :is(.fi-sidebar-item-label, .fi-sidebar-item-icon, .fi-icon-btn, .fi-sidebar-group-collapse-btn .fi-icon) {
+    color: #e2edf8;
+}
+
+.fi-sidebar .fi-sidebar-item .fi-sidebar-item-btn {
+    min-height: 2.625rem;
+    border-radius: 0.5rem;
+}
+
+.fi-sidebar .fi-sidebar-item .fi-sidebar-item-btn:hover {
+    background: #ffffff12;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: #234875;
+    box-shadow: inset 3px 0 #93c5fd;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn :is(.fi-sidebar-item-label, .fi-sidebar-item-icon) {
+    color: #fff;
+    font-weight: 700;
+}
+
+.fi-sidebar :where(button, a):focus-visible {
+    outline-color: #93c5fd;
+}
+
+.fi-body .fi-topbar {
+    background: var(--school-surface);
+    box-shadow: inset 0 -1px var(--school-border);
+}
+
+.fi-body :is(.fi-header-heading, .fi-simple-header-heading) {
+    color: var(--school-text);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+.fi-body :is(.fi-section, .fi-ta-ctn, .fi-modal-window, .fi-simple-main) {
+    background: var(--school-surface);
+    border-radius: 0.875rem;
+    box-shadow: 0 1px 3px #0f172a0d;
+    outline: 1px solid var(--school-border);
+    outline-offset: -1px;
+}
+
+.fi-body .fi-simple-main {
+    border-top: 4px solid var(--school-blue);
+}
+
+.fi-body :is(.fi-ta-header-row, .fi-ta-pagination, .fi-ta-filters) {
+    background: var(--school-bg);
+}
+
+.fi-body :is(.fi-ta-header-cell-label, .fi-section-header-heading, .fi-fo-field-label-content) {
+    color: var(--school-text);
+}
+
+.fi-body .fi-btn {
+    border-radius: 0.5rem;
+}
+
+.fi-body .fi-btn.fi-color-primary {
+    --color-600: var(--school-blue);
+    --color-500: #1d4ed8;
+}
+
+.fi-body .fi-input-wrp {
+    border-radius: 0.5rem;
+}
+
+.school-dashboard {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+.school-indicators {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 0.875rem;
+}
+
+.school-metric {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--school-border);
+    border-radius: 0.875rem;
+    background: var(--school-surface);
+    box-shadow: 0 1px 3px #0f172a0d;
+}
+
+.school-metric-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.375rem;
+    height: 2.375rem;
+    border-radius: 0.625rem;
+    background: var(--school-tint);
+    color: #1e40af;
+}
+
+.dark .school-metric-icon {
+    color: #bfdbfe;
+}
+
+.school-metric-icon .fi-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.school-metric dt {
+    color: var(--school-muted);
+    font-size: 0.875rem;
+    line-height: 1.25;
+}
+
+.school-metric dd,
+.school-chart-total {
+    color: var(--school-text);
+    font-size: 1.75rem;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.school-charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 29rem), 1fr));
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.school-chart {
+    min-width: 0;
+}
+
+.school-chart .fi-section-content {
+    display: grid;
+    gap: 1rem;
+}
+
+.school-chart-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(6.75rem, 0.55fr);
+    gap: 0.75rem;
+}
+
+.school-chart-controls label {
+    display: block;
+    margin-bottom: 0.375rem;
+    color: var(--school-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.school-chart-controls select,
+.school-chart-navigation button {
+    min-height: 2.75rem;
+}
+
+.school-chart .school-chart-navigation .fi-icon-btn {
+    margin: 0;
+    min-width: 2.75rem;
+    border: 1px solid var(--school-border);
+    border-radius: 0.5rem;
+}
+
+.school-chart-summary {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.school-chart-navigation {
+    display: flex;
+    gap: 0.375rem;
+}
+
+.school-chart-total span,
+.school-chart-summary p + p,
+.school-chart-empty,
+.school-chart-status {
+    color: var(--school-muted);
+    font-size: 0.875rem;
+    letter-spacing: normal;
+    font-weight: 500;
+}
+
+.school-chart-body {
+    position: relative;
+}
+
+.school-chart-canvas {
+    position: relative;
+    width: 100%;
+    height: clamp(13rem, 30vw, 17rem);
+}
+
+.school-chart-grid-color {
+    color: var(--school-border);
+}
+
+.school-chart-text-color {
+    color: var(--school-muted);
+}
+
+.school-chart-loading .school-chart-canvas {
+    opacity: 0.45;
+}
+
+.school-chart-status {
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto auto 0;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.375rem;
+    background: var(--school-surface);
+}
+
+.school-chart-values {
+    border-top: 1px solid var(--school-border);
+    font-size: 0.875rem;
+}
+
+.school-chart-values summary {
+    width: fit-content;
+    padding-block: 0.75rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.school-chart-values table {
+    width: 100%;
+}
+
+.school-chart-values :is(th, td) {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--school-border);
+    text-align: start;
+}
+
+.school-chart-values thead {
+    background: var(--school-bg);
+}
+
+.school-chart-values tbody th {
+    font-weight: 400;
+}
+
+.school-chart-values :is(th, td):last-child {
+    text-align: end;
+}
+
+@media (max-width: 24rem) {
+    .school-chart-controls {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.school-theme-toggle {
+    display: flex;
+    align-items: center;
+}
+
+.school-theme-toggle-simple .fi-icon-btn {
+    margin: 0;
+}
+
+.school-theme-toggle-simple {
+    position: fixed;
+    z-index: 10;
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+    padding: 0.25rem;
+    border: 1px solid var(--school-border);
+    border-radius: 0.625rem;
+    background: var(--school-surface);
+}

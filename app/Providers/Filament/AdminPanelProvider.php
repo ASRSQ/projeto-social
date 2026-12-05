@@ -6,16 +6,14 @@ use App\Filament\Auth\Pages\AdminProfile;
 use App\Filament\Auth\Pages\AdminResetPassword;
 use App\Filament\Auth\Pages\Login;
 use App\Http\Middleware\AuthenticateFilamentPanel;
+use App\Http\Middleware\SetPanelLocale;
 use Filament\Auth\Pages\PasswordReset\RequestPasswordReset;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\View\PanelsRenderHook;
-use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -37,26 +35,25 @@ class AdminPanelProvider extends PanelProvider
             ->profile(AdminProfile::class)
             ->databaseNotifications()
             ->colors([
-                'primary' => '#006400',   // Verde escuro: barra superior e botões principais
-                'success' => '#2E8B57',   // Verde médio para mensagens de sucesso
-                'warning' => '#9ACD32',   // Verde amarelado para avisos
-                'danger' => '#228B22',   // Verde floresta para alertas
+                'primary' => '#2563EB',
             ])
-            ->brandName('Web Advertências') // muda o texto "Laravel" na barra
+            ->viteTheme('resources/css/filament/admin/theme.css')
+            ->brandName('Web Advertências')
+            ->sidebarCollapsibleOnDesktop()
+            ->navigationGroups(['Principal', 'Gestão escolar', 'Registros escolares', 'Administração'])
             ->darkMode()
             ->themeSwitcher(false)
             ->renderHook(
                 PanelsRenderHook::GLOBAL_SEARCH_AFTER,
                 fn (): View => view('filament.partials.theme-toggle'),
             )
+            ->renderHook(
+                PanelsRenderHook::SIMPLE_LAYOUT_START,
+                fn (): View => view('filament.partials.theme-toggle', ['simpleLayout' => true]),
+            )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
-            ->pages([Dashboard::class])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
-            ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
-            ])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -68,6 +65,7 @@ class AdminPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
+            ->middleware([SetPanelLocale::class], isPersistent: true)
             ->authMiddleware([
                 AuthenticateFilamentPanel::class,
             ]);

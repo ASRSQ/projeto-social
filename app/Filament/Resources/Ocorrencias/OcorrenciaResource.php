@@ -29,6 +29,8 @@ use Filament\Infolists\Components\TextEntry;
 
 class OcorrenciaResource extends Resource
 {
+    protected static string|\UnitEnum|null $navigationGroup = 'Registros escolares';
+
     protected static ?string $model = Ocorrencia::class;
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-clipboard-document-list';
     protected static ?string $navigationLabel = 'Ocorrências';

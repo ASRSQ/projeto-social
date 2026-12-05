@@ -18,6 +18,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -27,6 +28,10 @@ use Illuminate\Support\Facades\Auth;
 
 class AlunoResource extends Resource
 {
+    protected static string|\UnitEnum|null $navigationGroup = 'Gestão escolar';
+
+    protected static ?int $navigationSort = 1;
+
     protected static ?string $model = Aluno::class;
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-academic-cap';
@@ -41,63 +46,66 @@ class AlunoResource extends Resource
     {
         return $schema
             ->components([
-                TextInput::make('nome')
-                    ->label('Nome')
-                    ->required()
-                    ->maxLength(255)
-                    ->live(onBlur: true)
-                    ->afterStateUpdated(fn (Get $get, Set $set, ?Aluno $record) => $set(
-                        'numero',
-                        Aluno::numeroDaChamadaPara($get('turma_id'), $get('nome'), $record?->id),
-                    )),
+                Section::make('Identificação do aluno')->columnSpanFull()->columns(2)->schema([
+                    TextInput::make('nome')
+                        ->label('Nome')
+                        ->required()
+                        ->maxLength(255)
+                        ->live(onBlur: true)
+                        ->afterStateUpdated(fn (Get $get, Set $set, ?Aluno $record) => $set(
+                            'numero',
+                            Aluno::numeroDaChamadaPara($get('turma_id'), $get('nome'), $record?->id),
+                        )),
 
-                TextInput::make('matricula')
-                    ->label('Matrícula')
-                    ->required()
-                    ->numeric()
-                    ->minLength(7)
-                    ->maxLength(7)
-                    ->unique(ignoreRecord: true),
+                    TextInput::make('matricula')
+                        ->label('Matrícula')
+                        ->required()
+                        ->numeric()
+                        ->minLength(7)
+                        ->maxLength(7)
+                        ->unique(ignoreRecord: true),
 
-                TextInput::make('cpf')
-                    ->label('CPF')
-                    ->mask('999.999.999-99')
-                    ->stripCharacters(['.', '-'])
-                    ->required()
-                    ->rules([
-                        'digits:11',
-                        new ValidCpf(),
-                    ])
-                    ->unique(ignoreRecord: true)
-                    ->helperText('Necessário para o acesso do aluno ao sistema.'),
+                    TextInput::make('cpf')
+                        ->label('CPF')
+                        ->mask('999.999.999-99')
+                        ->stripCharacters(['.', '-'])
+                        ->required()
+                        ->rules([
+                            'digits:11',
+                            new ValidCpf(),
+                        ])
+                        ->unique(ignoreRecord: true)
+                        ->helperText('Necessário para o acesso do aluno ao sistema.'),
 
-                DatePicker::make('data_nascimento')
-                    ->label('Data de nascimento')
-                    ->maxDate(today())
-                    ->displayFormat('d/m/Y'),
+                    DatePicker::make('data_nascimento')
+                        ->label('Data de nascimento')
+                        ->maxDate(today())
+                        ->displayFormat('d/m/Y'),
+                ]),
+                Section::make('Vínculo escolar')->columnSpanFull()->columns(2)->schema([
+                    TextInput::make('numero')
+                        ->label('Número da chamada')
+                        ->disabled()
+                        ->dehydrated(false),
 
-                TextInput::make('numero')
-                    ->label('Número da chamada')
-                    ->disabled()
-                    ->dehydrated(false),
-
-                Select::make('turma_id')
-                    ->label('Turma')
-                    ->options(
-                        Turma::all()->mapWithKeys(function ($turma) {
-                            return [
-                                $turma->id => "{$turma->curso} - {$turma->serie}",
-                            ];
-                        })
-                    )
-                    ->required()
-                    ->searchable()
-                    ->preload()
-                    ->live()
-                    ->afterStateUpdated(fn (Get $get, Set $set, ?Aluno $record) => $set(
-                        'numero',
-                        Aluno::numeroDaChamadaPara($get('turma_id'), $get('nome'), $record?->id),
-                    )),
+                    Select::make('turma_id')
+                        ->label('Turma')
+                        ->options(
+                            Turma::all()->mapWithKeys(function ($turma) {
+                                return [
+                                    $turma->id => "{$turma->curso} - {$turma->serie}",
+                                ];
+                            })
+                        )
+                        ->required()
+                        ->searchable()
+                        ->preload()
+                        ->live()
+                        ->afterStateUpdated(fn (Get $get, Set $set, ?Aluno $record) => $set(
+                            'numero',
+                            Aluno::numeroDaChamadaPara($get('turma_id'), $get('nome'), $record?->id),
+                        )),
+                ]),
             ]);
     }
 

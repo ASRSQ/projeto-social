@@ -8,6 +8,7 @@ use App\Models\Turma;
 use Filament\Actions;
 use Filament\Forms;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -17,6 +18,10 @@ use Illuminate\Support\Facades\Auth;
 
 class ProfessorResource extends Resource
 {
+    protected static string|\UnitEnum|null $navigationGroup = 'Gestão escolar';
+
+    protected static ?int $navigationSort = 2;
+
     protected static ?string $model = Professor::class;
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-user-group';
@@ -31,30 +36,33 @@ class ProfessorResource extends Resource
     {
         return $schema
             ->components([
-                Forms\Components\TextInput::make('nome')
-                    ->label('Nome')
-                    ->required()
-                    ->maxLength(255),
+                Section::make('Dados do professor')->columnSpanFull()->columns(2)->schema([
+                    Forms\Components\TextInput::make('nome')
+                        ->label('Nome')
+                        ->required()
+                        ->maxLength(255),
+                ]),
+                Section::make('Vínculos escolares')->columnSpanFull()->columns(2)->schema([
+                    Forms\Components\Select::make('disciplinas')
+                        ->label('Disciplinas')
+                        ->relationship('disciplinas', 'nome')
+                        ->multiple()
+                        ->searchable()
+                        ->preload()
+                        ->required(),
 
-                Forms\Components\Select::make('disciplinas')
-                    ->label('Disciplinas')
-                    ->relationship('disciplinas', 'nome')
-                    ->multiple()
-                    ->searchable()
-                    ->preload()
-                    ->required(),
-
-                Forms\Components\Select::make('turmas')
-                    ->label('Turmas')
-                    ->relationship('turmas', 'curso')
-                    ->multiple()
-                    ->searchable(['curso', 'serie'])
-                    ->preload()
-                    ->required()
-                    ->getOptionLabelFromRecordUsing(
-                        fn (Turma $record): string =>
-                            "{$record->serie} - {$record->curso}"
-                    ),
+                    Forms\Components\Select::make('turmas')
+                        ->label('Turmas')
+                        ->relationship('turmas', 'curso')
+                        ->multiple()
+                        ->searchable(['curso', 'serie'])
+                        ->preload()
+                        ->required()
+                        ->getOptionLabelFromRecordUsing(
+                            fn (Turma $record): string =>
+                                "{$record->serie} - {$record->curso}"
+                        ),
+                ]),
             ]);
     }
 
